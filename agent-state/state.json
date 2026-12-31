@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "tasks": {
+    "4": {
+      "status": "done",
+      "kind": "self-test",
+      "child_session": "session_01Euur4nNMHznv1MAJJG31nZ",
+      "head_sha": "ce7d3edff022846a244b52eaf9d59a5875815f7f",
+      "result": "child session commented on the task PR",
+      "updated": "2026-12-31"
+    },
+    "6": {
+      "status": "done",
+      "kind": "end-to-end-test",
+      "child_session": "session_01Euur4kgyf2hXUn1DUKVZhJ",
+      "head_sha": "25b1d66021e43c8c8035be15c3589877d0f75c63",
+      "result_pr": 7,
+      "updated": "2026-12-31"
+    },
+    "1": {
+      "status": "done",
+      "kind": "review-and-merge",
+      "head_sha": "a2ae9cd2d126debba9671e6da0164e1af43f6506",
+      "result": "merged",
+      "updated": "2026-12-31"
+    }
+  }
+}
