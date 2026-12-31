@@ -1,0 +1,7 @@
+name: diag-run
+on: {push: {branches: [agent/diag]}}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
