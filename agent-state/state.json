@@ -1,4 +1,13 @@
 {
   "version": 1,
-  "tasks": {}
+  "tasks": {
+    "4": {
+      "status": "done",
+      "kind": "self-test",
+      "child_session": "session_01Euur4nNMHznv1MAJJG31nZ",
+      "head_sha": "ce7d3edff022846a244b52eaf9d59a5875815f7f",
+      "result": "child session commented on the task PR",
+      "updated": "2026-12-31"
+    }
+  }
 }
