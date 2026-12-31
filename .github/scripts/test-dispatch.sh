@@ -19,7 +19,7 @@ cm() { # author sender body [jq patch]
   jq -nc --arg a "$1" --arg s "$2" --arg b "$3" \
     '{action:"created",sender:{login:$s},comment:{id:9,body:$b},issue:{number:7,state:"open",body:"x",user:{login:$a},labels:[],pull_request:{}}}' | jq -c "${4:-.}"
 }
-P=pull_request_target; C=issue_comment
+P=pull_request; C=issue_comment
 check "owner PR"                 "^DISPATCH" $P "$(pr owner Owner opened)"
 check "stranger PR"              "SKIP: unauthorized" $P "$(pr eve eve opened)"
 check "stranger pushes to owner PR" "SKIP: unauthorized" $P "$(pr Owner eve synchronize)"
