@@ -81,7 +81,17 @@ if gh api --paginate "$api/issues/$control/comments?per_page=100" \
     --jq '.[] | select(.user.login == "github-actions[bot]") | .body' | grep -qF "\"key\":\"$key\""; then
   skip "already dispatched ($key)"
 fi
-gh api "$api/issues/$control/comments" --silent \
-  -f body="$(printf 'AGENT_TASK #%s (%s)\n```json\n%s\n```' "$pr" "$kind" "$payload")"
+# The control PR stays locked so outsiders cannot wake the dispatcher. The bot
+# cannot comment on a locked PR either, so unlock only for the moment of posting.
+relock() { gh api -X PUT "$api/issues/$control/lock" -f lock_reason=resolved --silent; }
+trap relock EXIT
+body=$(printf 'AGENT_TASK #%s (%s)\n```json\n%s\n```' "$pr" "$kind" "$payload")
+posted=""
+for _ in 1 2 3; do # a concurrent run may relock between the two calls
+  gh api -X DELETE "$api/issues/$control/lock" --silent || true
+  if gh api "$api/issues/$control/comments" --silent -f body="$body"; then posted=1; break; fi
+  sleep 2
+done
+[ -n "$posted" ] || { echo "could not post to control PR"; exit 1; }
 add_label agent:queued
 echo "DISPATCH: $payload"

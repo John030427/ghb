@@ -8,7 +8,9 @@
 2. 正文写清目标、目标仓库、交付方式；模型、推理强度、工具、并行策略可选。
 3. 补充或修改要求：编辑正文、推送新提交，或直接评论。
 
-第三方 PR 不会执行，只会打上 `agent:needs-approval`。授权用户审阅后评论 `/agent run <head commit sha>` 才会执行该提交。
+请用本仓库内的分支提交：来自 fork 的 PR 不会自动触发，与 main 有冲突的 PR 也不会。授权账号的 fork PR 可由其评论一次来触发。
+
+第三方 PR 不会执行。授权用户审阅后评论 `/agent run <head commit sha>` 才会执行该提交。
 
 ## 流程
 
@@ -19,7 +21,7 @@ PR 事件 → `agent-dispatch` 工作流鉴权、去重 → 在控制 PR #2 发 
 
 ## Agent 必须遵守
 
-- 只处理控制 PR 中由 `github-actions[bot]` 发布的 `AGENT_TASK`。执行前核对当前 head SHA 和正文 SHA-256 与事件一致；不一致则等待新事件。
+- 只处理控制 PR 中由 `github-actions[bot]` 发布的 `AGENT_TASK`。执行前重新核对 PR 作者（或批准者）在 main 的授权名单内，且当前 head SHA 和正文 SHA-256 与事件一致；不一致则等待新事件。
 - 每条评论和每个成果 PR 的正文都包含 `<!-- agent:no-dispatch -->`，否则会循环触发。
 - 成果 PR 使用 `agent/` 分支并加 `agent:result` 标签。
 - 如需向任务 PR 的分支推送，提交信息加一行 `Agent-Dispatch: skip`。
