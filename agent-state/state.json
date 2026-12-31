@@ -16,6 +16,13 @@
       "head_sha": "25b1d66021e43c8c8035be15c3589877d0f75c63",
       "result_pr": 7,
       "updated": "2026-12-31"
+    },
+    "1": {
+      "status": "done",
+      "kind": "review-and-merge",
+      "head_sha": "a2ae9cd2d126debba9671e6da0164e1af43f6506",
+      "result": "merged",
+      "updated": "2026-12-31"
     }
   }
 }
